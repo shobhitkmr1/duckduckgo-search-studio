@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DuckDuckGo Search Studio — SerpApi &amp; Puppeteer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DDG</span>
+        <div>
+          <h1 class="brand-title">DuckDuckGo Search Studio</h1>
+          <p class="brand-subtitle">SerpApi &amp; Puppeteer Search Engine</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="cache-stats-btn" class="btn btn-ghost" type="button" title="View cache metrics">
+          Cache: <span id="cache-badge">0 entries</span>
+        </button>
+        <button id="clear-cache-btn" class="btn btn-ghost" type="button" title="Clear server cache">
+          Clear Cache
+        </button>
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle color theme">
+          Light Mode
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="search-panel" aria-label="Search controls">
+        <form id="search-form" class="search-form" autocomplete="off">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input
+              id="query-input"
+              name="q"
+              type="search"
+              placeholder="Search DuckDuckGo... (press / to focus)"
+              aria-label="Search query"
+              required
+            />
+            <button id="clear-query-btn" class="icon-clear" type="button" aria-label="Clear query" hidden>
+              &times;
+            </button>
+          </div>
+          <button id="search-submit-btn" class="btn btn-primary" type="submit">
+            Search
+          </button>
+        </form>
+
+        <div class="filters-grid">
+          <label class="filter-field">
+            <span>Engine</span>
+            <select id="source-select" name="source"></select>
+          </label>
+
+          <label class="filter-field">
+            <span>Region</span>
+            <select id="region-select" name="region"></select>
+          </label>
+
+          <label class="filter-field">
+            <span>Time Range</span>
+            <select id="time-select" name="time"></select>
+          </label>
+
+          <label class="filter-field">
+            <span>Safe Search</span>
+            <select id="safe-select" name="safe"></select>
+          </label>
+
+          <label class="filter-field">
+            <span>Per Page</span>
+            <select id="limit-select" name="limit">
+              <option value="">Default</option>
+              <option value="5">5 results</option>
+              <option value="10">10 results</option>
+              <option value="20">20 results</option>
+              <option value="30">30 results</option>
+            </select>
+          </label>
+
+          <div class="filter-actions">
+            <button id="refresh-btn" class="btn btn-secondary" type="button" title="Bypass cache and fetch fresh results">
+              Refresh
+            </button>
+            <button id="reset-filters-btn" class="btn btn-ghost" type="button">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="custom-date-row" class="custom-date-row" hidden>
+          <label class="filter-field">
+            <span>From Date</span>
+            <input id="date-from" type="date" />
+          </label>
+          <label class="filter-field">
+            <span>To Date</span>
+            <input id="date-to" type="date" />
+          </label>
+          <button id="apply-date-btn" class="btn btn-secondary" type="button">Apply Range</button>
+        </div>
+
+        <div id="history-bar" class="history-bar" hidden>
+          <span class="history-label">Recent:</span>
+          <div id="history-chips" class="chips-row"></div>
+          <button id="clear-history-btn" class="link-btn" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section id="status-bar" class="status-bar" hidden>
+        <div id="status-summary" class="status-summary"></div>
+        <div class="status-tools">
+          <button id="export-json-btn" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
+          <button id="export-csv-btn" class="btn btn-ghost btn-sm" type="button">Export CSV</button>
+        </div>
+      </section>
+
+      <div id="notice-banner" class="notice-banner" role="alert" hidden></div>
+
+      <section id="results-container" class="results-container" aria-live="polite">
+        <div class="empty-hero">
+          <h2>Explore the web with precision filters</h2>
+          <p>
+            Search via SerpApi or Puppeteer with region localization, date boundaries,
+            safe search controls, TTL response caching, and offset pagination.
+          </p>
+          <div class="starter-queries">
+            <button class="chip starter-chip" type="button" data-query="pc games">pc games</button>
+            <button class="chip starter-chip" type="button" data-query="node.js release notes">node.js release notes</button>
+            <button class="chip starter-chip" type="button" data-query="puppeteer documentation">puppeteer documentation</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="related-section" class="related-section" hidden>
+        <h3>Related Searches</h3>
+        <div id="related-chips" class="chips-row"></div>
+      </section>
+
+      <nav id="pagination-bar" class="pagination-bar" aria-label="Search pagination" hidden>
+        <button id="prev-page-btn" class="btn btn-secondary" type="button">&larr; Previous</button>
+        <span id="page-indicator" class="page-indicator"></span>
+        <button id="next-page-btn" class="btn btn-secondary" type="button">Next &rarr;</button>
+      </nav>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

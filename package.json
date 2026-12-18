@@ -1,0 +1,39 @@
+{
+  "name": "duckduckgo-search-studio",
+  "version": "2.0.0",
+  "description": "Full-stack DuckDuckGo search studio with Express 5 REST API, SerpApi & Puppeteer engines, TTL caching, rate limiting, and interactive CLI",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node duckduckgo.js",
+    "search": "node serpapi.js",
+    "search:interactive": "node user_input.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "duckduckgo",
+    "serpapi",
+    "puppeteer",
+    "express",
+    "search-engine",
+    "cli",
+    "web-ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shobhitkmr1/duckduckgo-search-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shobhitkmr1/duckduckgo-search-studio/issues"
+  },
+  "homepage": "https://github.com/shobhitkmr1/duckduckgo-search-studio#readme",
+  "author": "Shobhit Kumar",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "express": "^5.3.0",
+    "puppeteer": "^26.3.0"
+  }
+}
