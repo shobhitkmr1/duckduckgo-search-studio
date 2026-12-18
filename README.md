@@ -8,8 +8,6 @@
 
 A full-stack DuckDuckGo search platform powered by **Express 5**, **SerpApi**, and **Puppeteer 26**—featuring a responsive dark/light Web UI, a cached and rate-limited REST API with automatic challenge fallback, and scriptable/interactive CLI tools.
 
-<img src="serpapi.png" alt="SerpApi DuckDuckGo Search Studio banner" width="720">
-
 ---
 
 ## Key Features
